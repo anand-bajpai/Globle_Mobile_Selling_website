@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: #f6f7fb;
+  color: #0b1220;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b6bbc6;
+}
+
+:focus-visible {
+  outline: 2px solid #ff7a1a;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.btn-primary {
+  @apply bg-brand-orange hover:bg-brand-orangeDark text-white font-semibold rounded-xl transition-all duration-300 ease-premium shadow-soft hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply bg-white text-ink font-semibold rounded-xl border border-line transition-all duration-300 ease-premium hover:border-brand-orange hover:text-brand-orange hover:-translate-y-0.5 active:translate-y-0;
+}
+
+.card {
+  @apply bg-white rounded-2xl border border-line shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 ease-premium;
+}
+
+.section-title {
+  @apply font-display text-lg md:text-xl font-bold text-ink tracking-tight;
+}
+
+.link-view-all {
+  @apply text-sm text-brand-orange font-semibold inline-flex items-center gap-1 transition-all duration-200 hover:gap-1.5;
+}
+
+.badge-trust {
+  @apply inline-flex items-center gap-1 bg-trust-light text-trust text-[11px] font-semibold px-2 py-0.5 rounded-full;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  @apply relative overflow-hidden bg-gray-100;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
